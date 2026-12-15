@@ -1,4 +1,4 @@
-# Graph Report - World-Builder  (2026-11-19)
+# Graph Report - World-Builder  (2026-12-15)
 
 ## Corpus Check
 - cluster-only mode — file stats not available

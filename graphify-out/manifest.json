@@ -78,15 +78,21 @@
     "semantic_hash": ""
   },
   "ROADMAP.md": {
-    "mtime": 1795076421.091508,
-    "seen": 1795076489.710746,
-    "ast_hash": "d6849f0a7f6d14a2c9f3678f503d6a0e",
+    "mtime": 1795078219.3528578,
+    "seen": 1797265226.0690901,
+    "ast_hash": "d04b7a8ff1ee2a7827d6efc3d02b23b4",
     "semantic_hash": ""
   },
   "assets/preview.png": {
     "mtime": 1795051214.4635003,
     "seen": 1795076489.710748,
     "ast_hash": "d1aba8d8f8aa84639921d51f47a489ac",
+    "semantic_hash": ""
+  },
+  ".impeccable/config.json": {
+    "mtime": 1795076732.0334387,
+    "seen": 1797265226.069071,
+    "ast_hash": "a748260bd07bbda7167e9fa76ab103a8",
     "semantic_hash": ""
   }
 }
