@@ -58,10 +58,12 @@ World data is saved in local storage in the browser where you use the app. Impor
 ## Tests
 
 ```sh
-node --test tests/*.test.cjs
+tests/quick.sh
 ```
 
-The tests cover importing worlds from files and links, and the main editing functions.
+It needs [Node.js](https://nodejs.org/) and runs two checks: the syntax of every script, then the unit tests, which cover importing worlds from files and links and the main editing functions. Each check prints PASS or FAIL with its time.
+
+The [Checks workflow](.github/workflows/checks.yml) runs the same script on every pull request and every push to `main`. It does not publish the site, and GitHub Pages does not wait for it.
 
 ## Project structure
 
@@ -72,7 +74,7 @@ data.js, schemas.js    Data model and component definitions
 components.js, ui.js   Entry forms, rendering, and interface behavior
 storage.js             Browser persistence and JSON import/export
 themes.js, styles.css  Themes and visual styling
-tests/                 Import and functionality regression tests
+tests/                 Quick check script, import and functionality regression tests
 assets/preview.png     Screenshot for this README
 ```
 

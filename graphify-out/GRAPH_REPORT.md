@@ -1,15 +1,15 @@
-# Graph Report - World-Builder  (2026-12-15)
+# Graph Report - World-Builder  (2026-12-29)
 
 ## Corpus Check
 - cluster-only mode — file stats not available
 
 ## Summary
-- 147 nodes · 243 edges · 14 communities (13 shown, 1 thin omitted)
+- 172 nodes · 267 edges · 15 communities (13 shown, 2 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 2 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7ec79a6f`
+- Built from commit: `7bf0bdaa`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -18,7 +18,7 @@
 - CI Workflow
 - Import Export Storage
 - Product Overview
-- Interface and Import Controls
+- Checks workflow
 - functionality.test.cjs
 - Theme and Text Direction
 - Application Modules
@@ -26,6 +26,7 @@
 - Architecture Data Flow
 - Main content editor
 - Portability and Privacy
+- Quick checks
 - Schema Definitions
 - Project instructions
 
@@ -46,17 +47,17 @@
   index.html → storage.js
 - `Main content editor` --calls--> `addComponent()`  [EXTRACTED]
   index.html → components.js
-- `Import JSON data modal` --calls--> `loadFromJSON()`  [EXTRACTED]
-  index.html → storage.js
-- `Import JSON data modal` --calls--> `loadFromLink()`  [EXTRACTED]
-  index.html → storage.js
+- `Import JSON data modal` --calls--> `closeModal()`  [EXTRACTED]
+  index.html → ui.js
+- `Settings modal` --calls--> `showSettingsModal()`  [EXTRACTED]
+  index.html → ui.js
 - `Import and export controls` --calls--> `copyJSON()`  [EXTRACTED]
   index.html → storage.js
 
 ## Import Cycles
 - None detected.
 
-## Communities (14 total, 1 thin omitted)
+## Communities (15 total, 2 thin omitted)
 
 ### Community 0 - "Component Editing"
 Cohesion: 0.18
@@ -67,16 +68,16 @@ Cohesion: 0.14
 Nodes (13): runs-on, steps, jobs, build, name, branches, branches, name (+5 more)
 
 ### Community 2 - "Import Export Storage"
-Cohesion: 0.30
-Nodes (13): init(), populateThemeSelect(), initializeTemplateData(), loadFromJSON(), loadFromLink(), loadFromLocalStorage(), normalizeImportedWorld(), resetData() (+5 more)
+Cohesion: 0.17
+Nodes (21): init(), populateThemeSelect(), initializeTemplateData(), Import via Google Drive or GitHub link, Import and export controls, Import JSON data modal, Import pasted JSON, copyJSON() (+13 more)
 
 ### Community 3 - "Product Overview"
 Cohesion: 0.25
 Nodes (8): World Builder application interface, Search, filter, duplicate, edit, and undo, Genre themes and text direction, Links between entries by ID, No build step or package installation, Structured world elements, UTF-8 multilingual projects, World Builder application
 
-### Community 4 - "Interface and Import Controls"
-Cohesion: 0.16
-Nodes (13): Import via Google Drive or GitHub link, Import and export controls, Import JSON data modal, Import pasted JSON, Reset all data control, Settings modal, copyJSON(), downloadJSON() (+5 more)
+### Community 4 - "Checks workflow"
+Cohesion: 0.10
+Nodes (20): runs-on, steps, ACTIONLINT, jobs, checks, name, on, pull_request (+12 more)
 
 ### Community 5 - "functionality.test.cjs"
 Cohesion: 0.10
@@ -99,8 +100,8 @@ Cohesion: 0.33
 Nodes (6): Browser persistence and JSON transfer, Data model and component definitions, Entry forms, rendering, and interface behavior, Project file responsibilities, Import and functionality regression tests, Themes and visual styling
 
 ### Community 10 - "Main content editor"
-Cohesion: 0.25
-Nodes (9): filterComponents(), Dynamic component editor area, Search entries by name or ID, Main content editor, Project title, author, and theme metadata, Project structure navigation, Theme picker, updateMeta() (+1 more)
+Cohesion: 0.15
+Nodes (14): filterComponents(), Dynamic component editor area, Search entries by name or ID, Main content editor, Project title, author, and theme metadata, Project structure navigation, Reset all data control, Settings modal (+6 more)
 
 ### Community 11 - "Portability and Privacy"
 Cohesion: 0.67
@@ -111,22 +112,24 @@ Cohesion: 0.50
 Nodes (3): Local workflow, Project data, Project instructions
 
 ## Knowledge Gaps
-- **20 isolated node(s):** `Import from Google Drive or raw GitHub URL`, `Search, filter, duplicate, edit, and undo`, `Genre themes and text direction`, `Links between entries by ID`, `No build step or package installation` (+15 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 57 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **1 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **20 isolated node(s):** `Import from Google Drive or raw GitHub URL`, `Import via Google Drive or GitHub link`, `Import pasted JSON`, `Search, filter, duplicate, edit, and undo`, `Genre themes and text direction` (+15 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 69 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **2 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Import and export controls` connect `Interface and Import Controls` to `Product Overview`?**
-  _High betweenness centrality (0.057) - this node is a cross-community bridge._
-- **What connects `Import from Google Drive or raw GitHub URL`, `Search, filter, duplicate, edit, and undo`, `Genre themes and text direction` to the rest of the system?**
+- **Why does `Import and export controls` connect `Import Export Storage` to `Product Overview`?**
+  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+- **What connects `Import from Google Drive or raw GitHub URL`, `Import via Google Drive or GitHub link`, `Import pasted JSON` to the rest of the system?**
   _20 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `CI Workflow` be split into smaller, more focused modules?**
   _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
-- **Why does `Import JSON data modal` connect `Interface and Import Controls` to `Import Export Storage`?**
-  _High betweenness centrality (0.049) - this node is a cross-community bridge._
+- **Why does `Import JSON data modal` connect `Import Export Storage` to `Main content editor`?**
+  _High betweenness centrality (0.036) - this node is a cross-community bridge._
+- **Should `Checks workflow` be split into smaller, more focused modules?**
+  _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
+- **Why does `World Builder application interface` connect `Product Overview` to `Import Export Storage`?**
+  _High betweenness centrality (0.035) - this node is a cross-community bridge._
 - **Should `functionality.test.cjs` be split into smaller, more focused modules?**
   _Cohesion score 0.1038961038961039 - nodes in this community are weakly interconnected._
-- **Why does `World Builder application interface` connect `Product Overview` to `Interface and Import Controls`?**
-  _High betweenness centrality (0.048) - this node is a cross-community bridge._
